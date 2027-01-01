@@ -1,0 +1,362 @@
+export type LangCode = 'en' | 'de' | 'vi';
+
+const STRINGS = {
+  en: {
+    title: 'Live Status',
+    phaseReady: 'Ready',
+    phaseThinking: 'Thinking',
+    phaseTool: 'Working',
+    phaseWaiting: 'Needs You',
+    phaseDone: 'Done',
+    phaseError: 'Error',
+    chimesOn: 'Chimes on',
+    chimesOff: 'Chimes muted',
+    testChime: 'Test chime',
+    resetOrder: 'Reset card order',
+    languageTooltip: 'Language',
+    loading: 'Loading Live Status…',
+    connError: 'Live Status connection error',
+    leadAgentName: 'Lead Agent',
+    subagentName: 'Subagent',
+    readyDoing: 'Ready for your next request',
+    workingDoing: 'Working…',
+    cardAgents: 'Agents & Crew',
+    cardSteps: 'Steps & Activity',
+    cardLimits: 'Usage & Pace',
+    cardIdeas: 'Suggestions',
+    cardPhoto: 'Project Pictures',
+    cardWay: 'Road Map',
+    left: 'left',
+    wrappingUp: 'wrapping up',
+    noStepsYet: 'No checklist active — showing recent tool activity.',
+    noActivityYet: 'Waiting for agent activity in this session.',
+    showCompleted: 'Show completed',
+    hideCompleted: 'Collapse completed',
+    doneLabel: 'done',
+    fiveHours: '5 Hours',
+    sevenDays: '7 Days',
+    cached: 'cached',
+    pace: 'Pace',
+    perHour: '/h',
+    callsUnit: 'calls',
+    freshUnit: 'fresh',
+    cacheUnit: 'cache',
+    turnsUnit: 'turns',
+    rollsOff: 'Drops in',
+    nowLabel: 'now',
+    quotaNote: 'Local transcript telemetry · Plan quota in Settings → Models & Usage',
+    budgetTitle: 'Soft token targets',
+    budget5h: '5h target (M tokens)',
+    budget7d: '7d target (M tokens)',
+    save: 'Save',
+    cancel: 'Cancel',
+    pickIdeasHint: 'Click suggestions to attach as context pills to your next prompt.',
+    globalIdeasHint: 'Global view: click suggestions to copy them for your chat.',
+    attachedCount: 'attached to prompt',
+    sendSelected: 'Send now',
+    copySelected: 'Copy',
+    clear: 'Clear',
+    copied: 'Copied to clipboard',
+    attachedToast: 'Attached to next prompt',
+    sentToast: 'Sent to conversation',
+    suggestionsGroupLabel: 'Live Status Suggestions',
+    sendIdeasPrefix: 'Please work on these next steps:',
+    noPhotos: 'No images found yet in workspace or artifacts.',
+    openInPane: 'Open in Pane',
+    close: 'Close',
+    roadmapMissing: 'No docs/roadmap.json in this workspace.',
+    roadmapHintLink: 'Roadmap template',
+    roadmapHideLink: 'Hide roadmap tip',
+    copyTemplate: 'Copy template',
+    approveTitle: 'Phase waiting for review',
+    approveBtn: 'Approve & Continue',
+    approvedToast: 'Phase approved',
+    hoursLeft: 'h left',
+    hourUnitShort: 'h',
+    stateDone: 'done',
+    stateReview: 'review',
+    stateRunning: 'running',
+    stateOpen: 'open',
+    recentCalls: 'Recent calls',
+    taskLabel: 'Task',
+    tokensLabel: 'Tokens',
+    moveUp: 'Move card up',
+    moveDown: 'Move card down',
+    subagentsActive: 'subagents',
+    zeroTokenBadge: '0-token telemetry',
+    ideaRoadmapReview: 'Review and approve "{0}" to continue',
+    ideaRoadmapNext: 'Start next roadmap phase: {0}',
+    ideaNextStep: 'Continue with step: {0}',
+    ideaFixError: 'Diagnose and fix the last failed command',
+    ideaRunTests: 'Run verification checks on the recently modified files',
+    ideaSummarize: 'Summarize progress and decisions so far before continuing',
+    ideaReviewEdge: 'Review edge cases and verify the changes end-to-end',
+    srcRoadmap: 'Roadmap',
+    srcPlan: 'Plan',
+    srcDiagnostics: 'Diagnostics',
+    srcWorkspace: 'Workspace',
+    srcContext: 'Context',
+    srcLatestReply: 'Latest reply',
+    srcChecklist: 'Checklist',
+  },
+  de: {
+    title: 'Live-Status',
+    phaseReady: 'Bereit',
+    phaseThinking: 'Denkt',
+    phaseTool: 'Arbeitet',
+    phaseWaiting: 'Fragt dich',
+    phaseDone: 'Fertig',
+    phaseError: 'Fehler',
+    chimesOn: 'Töne an',
+    chimesOff: 'Töne aus',
+    testChime: 'Ton testen',
+    resetOrder: 'Karten zurücksetzen',
+    languageTooltip: 'Sprache',
+    loading: 'Live-Status wird geladen…',
+    connError: 'Verbindungsfehler zum Live-Status',
+    leadAgentName: 'Haupt-Agent',
+    subagentName: 'Sub-Agent',
+    readyDoing: 'Bereit für deine nächste Anfrage',
+    workingDoing: 'Arbeitet…',
+    cardAgents: 'Agenten & Team',
+    cardSteps: 'Schritte & Aktivität',
+    cardLimits: 'Verbrauch & Tempo',
+    cardIdeas: 'Vorschläge',
+    cardPhoto: 'Projektbilder',
+    cardWay: 'Fahrplan',
+    left: 'übrig',
+    wrappingUp: 'fast fertig',
+    noStepsYet: 'Keine Checkliste aktiv — letzte Werkzeug-Aufrufe.',
+    noActivityYet: 'Warte auf Aktivität in dieser Sitzung.',
+    showCompleted: 'Erledigte zeigen',
+    hideCompleted: 'Erledigte einklappen',
+    doneLabel: 'erledigt',
+    fiveHours: '5 Stunden',
+    sevenDays: '7 Tage',
+    cached: 'gecacht',
+    pace: 'Tempo',
+    perHour: '/Std.',
+    callsUnit: 'Aufrufe',
+    freshUnit: 'neu',
+    cacheUnit: 'Cache',
+    turnsUnit: 'Runden',
+    rollsOff: 'Fällt ab in',
+    nowLabel: 'jetzt',
+    quotaNote: 'Lokale Transkript-Daten · Kontingent unter Einstellungen → Modelle & Nutzung',
+    budgetTitle: 'Eigene Token-Ziele',
+    budget5h: '5h-Ziel (Mio. Tokens)',
+    budget7d: '7T-Ziel (Mio. Tokens)',
+    save: 'Speichern',
+    cancel: 'Abbrechen',
+    pickIdeasHint: 'Vorschläge anklicken, um sie an deinen nächsten Prompt anzuhängen.',
+    globalIdeasHint: 'Globale Ansicht: Vorschläge anklicken und kopieren.',
+    attachedCount: 'am Prompt angehängt',
+    sendSelected: 'Jetzt senden',
+    copySelected: 'Kopieren',
+    clear: 'Leeren',
+    copied: 'In Zwischenablage kopiert',
+    attachedToast: 'An nächsten Prompt angehängt',
+    sentToast: 'An Chat gesendet',
+    suggestionsGroupLabel: 'Live-Status-Vorschläge',
+    sendIdeasPrefix: 'Bitte bearbeite diese nächsten Schritte:',
+    noPhotos: 'Noch keine Bilder im Projekt oder den Artefakten gefunden.',
+    openInPane: 'Im Tab öffnen',
+    close: 'Schließen',
+    roadmapMissing: 'Keine docs/roadmap.json im Projekt gefunden.',
+    roadmapHintLink: 'Fahrplan-Vorlage',
+    roadmapHideLink: 'Hinweis ausblenden',
+    copyTemplate: 'Vorlage kopieren',
+    approveTitle: 'Phase wartet auf Freigabe',
+    approveBtn: 'Freigeben & Weiter',
+    approvedToast: 'Phase freigegeben',
+    hoursLeft: ' Std. offen',
+    hourUnitShort: ' Std.',
+    stateDone: 'fertig',
+    stateReview: 'prüfung',
+    stateRunning: 'läuft',
+    stateOpen: 'offen',
+    recentCalls: 'Letzte Aufrufe',
+    taskLabel: 'Aufgabe',
+    tokensLabel: 'Tokens',
+    moveUp: 'Karte nach oben',
+    moveDown: 'Karte nach unten',
+    subagentsActive: 'Subagenten',
+    zeroTokenBadge: '0-Token-Telemetrie',
+    ideaRoadmapReview: '„{0}“ prüfen und freigeben, um fortzufahren',
+    ideaRoadmapNext: 'Nächste Fahrplan-Phase starten: {0}',
+    ideaNextStep: 'Weiter mit Schritt: {0}',
+    ideaFixError: 'Letzten fehlgeschlagenen Befehl analysieren und beheben',
+    ideaRunTests: 'Prüfungen für die zuletzt geänderten Dateien ausführen',
+    ideaSummarize: 'Bisherigen Fortschritt und Entscheidungen kurz zusammenfassen',
+    ideaReviewEdge: 'Randfälle prüfen und Änderungen Ende-zu-Ende verifizieren',
+    srcRoadmap: 'Fahrplan',
+    srcPlan: 'Plan',
+    srcDiagnostics: 'Diagnose',
+    srcWorkspace: 'Projekt',
+    srcContext: 'Kontext',
+    srcLatestReply: 'Letzte Antwort',
+    srcChecklist: 'Checkliste',
+  },
+  vi: {
+    title: 'Trạng Thái Trực Tiếp',
+    phaseReady: 'Sẵn sàng',
+    phaseThinking: 'Đang suy nghĩ',
+    phaseTool: 'Đang xử lý',
+    phaseWaiting: 'Chờ bạn',
+    phaseDone: 'Hoàn tất',
+    phaseError: 'Lỗi',
+    chimesOn: 'Bật âm báo',
+    chimesOff: 'Tắt âm báo',
+    testChime: 'Thử âm',
+    resetOrder: 'Đặt lại thứ tự thẻ',
+    languageTooltip: 'Ngôn ngữ',
+    loading: 'Đang tải Trạng Thái Trực Tiếp…',
+    connError: 'Lỗi kết nối Trạng Thái Trực Tiếp',
+    leadAgentName: 'Agent Chính',
+    subagentName: 'Agent Phụ',
+    readyDoing: 'Sẵn sàng cho yêu cầu tiếp theo',
+    workingDoing: 'Đang xử lý…',
+    cardAgents: 'Agent & Nhóm',
+    cardSteps: 'Các bước & Hoạt động',
+    cardLimits: 'Mức dùng & Tốc độ',
+    cardIdeas: 'Gợi ý tiếp theo',
+    cardPhoto: 'Ảnh dự án',
+    cardWay: 'Lộ trình',
+    left: 'còn lại',
+    wrappingUp: 'sắp xong',
+    noStepsYet: 'Chưa có danh sách bước — hiển thị công cụ gần nhất.',
+    noActivityYet: 'Đang chờ hoạt động mới trong phiên này.',
+    showCompleted: 'Hiện bước đã xong',
+    hideCompleted: 'Thu gọn bước đã xong',
+    doneLabel: 'xong',
+    fiveHours: '5 Giờ',
+    sevenDays: '7 Ngày',
+    cached: 'cache',
+    pace: 'Tốc độ',
+    perHour: '/giờ',
+    callsUnit: 'lượt gọi',
+    freshUnit: 'mới',
+    cacheUnit: 'cache',
+    turnsUnit: 'lượt chat',
+    rollsOff: 'Giảm sau',
+    nowLabel: 'ngay bây giờ',
+    quotaNote: 'Đo từ transcript cục bộ · Hạn mức gói ở Cài đặt → Models & Usage',
+    budgetTitle: 'Ngưỡng token tham khảo',
+    budget5h: 'Mục tiêu 5h (triệu token)',
+    budget7d: 'Mục tiêu 7 ngày (triệu token)',
+    save: 'Lưu',
+    cancel: 'Huỷ',
+    pickIdeasHint: 'Chọn gợi ý để gắn trực tiếp thành thẻ ngữ cảnh cho tin nhắn kế tiếp.',
+    globalIdeasHint: 'Chế độ toàn cục: chọn gợi ý để sao chép vào khung chat.',
+    attachedCount: 'đã gắn vào khung chat',
+    sendSelected: 'Gửi ngay',
+    copySelected: 'Sao chép',
+    clear: 'Xoá chọn',
+    copied: 'Đã sao chép',
+    attachedToast: 'Đã gắn vào tin nhắn kế tiếp',
+    sentToast: 'Đã gửi vào cuộc trò chuyện',
+    suggestionsGroupLabel: 'Gợi ý từ Live Status',
+    sendIdeasPrefix: 'Hãy thực hiện các bước tiếp theo sau:',
+    noPhotos: 'Chưa tìm thấy ảnh trong thư mục dự án hoặc artifacts.',
+    openInPane: 'Mở trong tab',
+    close: 'Đóng',
+    roadmapMissing: 'Chưa có tệp docs/roadmap.json trong dự án.',
+    roadmapHintLink: 'Mẫu lộ trình',
+    roadmapHideLink: 'Ẩn hướng dẫn',
+    copyTemplate: 'Sao chép mẫu',
+    approveTitle: 'Giai đoạn đang chờ duyệt',
+    approveBtn: 'Duyệt & Tiếp tục',
+    approvedToast: 'Đã duyệt giai đoạn',
+    hoursLeft: ' giờ còn lại',
+    hourUnitShort: ' giờ',
+    stateDone: 'xong',
+    stateReview: 'duyệt',
+    stateRunning: 'đang làm',
+    stateOpen: 'chờ',
+    recentCalls: 'Công cụ gần nhất',
+    taskLabel: 'Nhiệm vụ',
+    tokensLabel: 'Token',
+    moveUp: 'Đưa thẻ lên',
+    moveDown: 'Đưa thẻ xuống',
+    subagentsActive: 'agent phụ',
+    zeroTokenBadge: '0-token',
+    ideaRoadmapReview: 'Xem xét và duyệt "{0}" để tiếp tục',
+    ideaRoadmapNext: 'Bắt đầu giai đoạn tiếp theo: {0}',
+    ideaNextStep: 'Tiếp tục bước: {0}',
+    ideaFixError: 'Chẩn đoán và sửa lỗi lệnh vừa thất bại',
+    ideaRunTests: 'Chạy kiểm tra xác minh cho các tệp vừa sửa',
+    ideaSummarize: 'Tóm tắt tiến độ và các quyết định từ đầu đến giờ trước khi tiếp tục',
+    ideaReviewEdge: 'Rà soát các trường hợp biên và kiểm tra tổng thể các thay đổi',
+    srcRoadmap: 'Lộ trình',
+    srcPlan: 'Kế hoạch',
+    srcDiagnostics: 'Chẩn đoán',
+    srcWorkspace: 'Dự án',
+    srcContext: 'Ngữ cảnh',
+    srcLatestReply: 'Phản hồi gần nhất',
+    srcChecklist: 'Danh sách kiểm tra',
+  },
+} as const;
+
+export type Dict = { readonly [K in keyof (typeof STRINGS)['en']]: string };
+
+export function resolveLang(pref: string, hostLocale?: string): LangCode {
+  if (pref === 'en' || pref === 'de' || pref === 'vi') return pref;
+  const loc = String(hostLocale || (typeof navigator !== 'undefined' ? navigator.language : 'en')).toLowerCase();
+  if (loc.startsWith('de')) return 'de';
+  if (loc.startsWith('vi')) return 'vi';
+  return 'en';
+}
+
+export function getDict(lang: LangCode): Dict {
+  return STRINGS[lang] || STRINGS.en;
+}
+
+export function formatRelativeTime(mtimeMs: number, lang: LangCode): string {
+  const diffSec = Math.max(0, Math.floor((Date.now() - mtimeMs) / 1000));
+  if (diffSec < 60) {
+    if (lang === 'de') return `vor ${diffSec} Sek.`;
+    if (lang === 'vi') return `${diffSec} giây trước`;
+    return `${diffSec}s ago`;
+  }
+  if (diffSec < 3600) {
+    const m = Math.floor(diffSec / 60);
+    if (lang === 'de') return `vor ${m} Min.`;
+    if (lang === 'vi') return `${m} phút trước`;
+    return `${m}m ago`;
+  }
+  if (diffSec < 86400) {
+    const h = Math.floor(diffSec / 3600);
+    if (lang === 'de') return `vor ${h} Std.`;
+    if (lang === 'vi') return `${h} giờ trước`;
+    return `${h}h ago`;
+  }
+  const days = Math.floor(diffSec / 86400);
+  if (lang === 'de') return `vor ${days} Tg.`;
+  if (lang === 'vi') return `${days} ngày trước`;
+  return `${days}d ago`;
+}
+
+export function formatCountdown(targetMs: number, lang: LangCode): string {
+  if (!targetMs) return '';
+  const d = getDict(lang);
+  const diff = targetMs - Date.now();
+  if (diff <= 0) return d.nowLabel;
+  const mins = Math.floor(diff / 60000);
+  if (mins < 60) {
+    if (lang === 'de') return `${mins} Min.`;
+    if (lang === 'vi') return `${mins} ph`;
+    return `${mins}m`;
+  }
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) {
+    const remM = mins % 60;
+    if (lang === 'de') return `${hrs} Std. ${remM} Min.`;
+    if (lang === 'vi') return `${hrs} giờ ${remM} ph`;
+    return `${hrs}h ${remM}m`;
+  }
+  const days = Math.floor(hrs / 24);
+  const remH = hrs % 24;
+  if (lang === 'de') return `${days} Tg. ${remH} Std.`;
+  if (lang === 'vi') return `${days} ngày ${remH} giờ`;
+  return `${days}d ${remH}h`;
+}

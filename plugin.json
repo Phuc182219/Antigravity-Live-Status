@@ -1,0 +1,21 @@
+{
+  "name": "live-status",
+  "displayName": "Live Status",
+  "version": "1.0.0",
+  "description": "Live side-pane dashboard showing active agents and subagents, animated mascot stage, task steps, ETA, 5h/7d token pace, project pictures, and docs/roadmap.json progress.",
+  "author": {
+    "name": "Phuc182219",
+    "url": "https://github.com/Phuc182219"
+  },
+  "homepage": "https://github.com/Phuc182219/Antigravity-Live-Status",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Phuc182219/Antigravity-Live-Status.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Live Status panel",
+    "Reset Live Status card order",
+    "Switch Live Status language to English"
+  ]
+}
