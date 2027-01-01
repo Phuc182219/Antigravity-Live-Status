@@ -4,6 +4,10 @@ A native **Live Status** side-pane & sidebar dashboard plugin for **Google Antig
 
 Built on Antigravity's **MCP Apps (`aux_pane` + `global`)** and **Lifecycle Hooks** with **zero extra model token overhead** — all telemetry is derived locally from hook events, `transcript.jsonl`, and workspace files. Available in **English (`EN`)**, **German (`DE`)**, and **Vietnamese (`VI`)**.
 
+![The panel with one agent and with a whole team at work](images/live-status.png)
+
+*Example data. A community plugin, not made by Google.*
+
 ---
 
 ## Install
@@ -81,8 +85,9 @@ Antigravity automatically discovers plugins placed in `~/.gemini/config/plugins/
 ## Development
 
 ```sh
-npm run build   # Synthesize chimes & bundle src/ui -> dist/app.html
-npm run verify  # Run self-contained hook, telemetry, photo, roadmap & MCP checks
+npm run build    # Synthesize chimes & bundle src/ui -> dist/app.html
+npm run verify   # Run self-contained hook, telemetry, photo, roadmap & MCP checks
+npm run preview  # Re-render images/live-status.png with headless Chrome
 ```
 
 ## Credits & License

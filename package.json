@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "preview": "node scripts/render-preview.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "^2.2.0",
